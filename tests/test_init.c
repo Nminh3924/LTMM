@@ -101,6 +101,36 @@ static void test_init_reuse_state(void)
     ASSERT_EQ_WORDS(SET2_V0_Q, state.Q, HC128_TABLE_WORDS);
 }
 
+// Kiểm cả W lẫn P, Q sau khởi tạo của một vector.
+static void check_vector(const uint8_t *key, const uint8_t *iv,
+                         const uint32_t *W_expected, const uint32_t *P,
+                         const uint32_t *Q)
+{
+    static uint32_t W[HC128_W_WORDS];
+    static hc128_state state;
+
+    hc128_expand(key, iv, W);
+    ASSERT_EQ_WORDS(W_expected, W, HC128_W_WORDS);
+    hc128_init(&state, key, iv);
+    ASSERT_EQ_WORDS(P, state.P, HC128_TABLE_WORDS);
+    ASSERT_EQ_WORDS(Q, state.Q, HC128_TABLE_WORDS);
+}
+
+static void test_init_set6_v1(void)
+{
+    check_vector(SET6_V1_KEY, SET6_V1_IV, SET6_V1_W, SET6_V1_P, SET6_V1_Q);
+}
+
+static void test_init_set6_v2(void)
+{
+    check_vector(SET6_V2_KEY, SET6_V2_IV, SET6_V2_W, SET6_V2_P, SET6_V2_Q);
+}
+
+static void test_init_set6_v3(void)
+{
+    check_vector(SET6_V3_KEY, SET6_V3_IV, SET6_V3_W, SET6_V3_P, SET6_V3_Q);
+}
+
 int main(void)
 {
     RUN_TEST(test_expand_copies_key_and_iv);
@@ -112,5 +142,8 @@ int main(void)
     RUN_TEST(test_mix_tables_set6);
     RUN_TEST(test_init_set6);
     RUN_TEST(test_init_reuse_state);
+    RUN_TEST(test_init_set6_v1);
+    RUN_TEST(test_init_set6_v2);
+    RUN_TEST(test_init_set6_v3);
     return test_summary();
 }
