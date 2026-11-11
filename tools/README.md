@@ -40,8 +40,8 @@ make vectors
 ```
 
 Lệnh này sinh lại `../tests/vectors/init_state.h`, dùng cho test khối 2 và
-khối 3. File có hai vector: Set 2 vector# 0 (khóa và IV toàn 0) và Set 6
-vector# 0. Mỗi vector gồm khóa, IV, mảng W, bảng P và Q sau 1024 bước khởi tạo,
+khối 3. File có 5 vector: Set 2 vector# 0 (khóa và IV toàn 0) và Set 6
+vector# 0 đến 3. Mỗi vector gồm khóa, IV, mảng W, bảng P và Q sau 1024 bước khởi tạo,
 và 64 byte keystream đầu. Bảng P, Q ngay sau khi nạp W chính là `W[256..767]`
 và `W[768..1279]`.
 
